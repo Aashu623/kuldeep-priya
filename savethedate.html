@@ -1,0 +1,1982 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kuldeep &amp; Priya · Wedding Invitation</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.Kuldeepriya.online/wedding" />
+    <meta
+      property="og:title"
+      content="Kuldeep &amp; Priya · Wedding Invitation"
+    />
+    <meta
+      property="og:description"
+      content="Join us for the Shubh Vivah of Kuldeep &amp; Priya – 09 December 2026, Dastoor Garden, Indore."
+    />
+    <meta
+      property="og:image"
+      content="https://www.Kuldeeppriya.online/assets/kuldeeppriya.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Kuldeep &amp; Priya · Wedding Invitation"
+    />
+    <meta
+      name="twitter:description"
+      content="Join us for the Shubh Vivah of Kuldeep &amp; Priya – 09 December 2026, Dastoor Garden, Indore."
+    />
+    <meta
+      name="twitter:image"
+      content="https://www.Kuldeeppriya.online/assets/kuldeeppriya.jpg"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500&family=Pinyon+Script&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ─── Reset ─────────────────────────────────────────────────────────────── */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        height: 100%;
+        overflow: hidden;
+        background: #1f0810;
+      }
+      p {
+        margin: 0;
+      }
+
+      /* ─── Root / Scroll ─────────────────────────────────────────────────────── */
+      #invite-root {
+        position: fixed;
+        inset: 0;
+        container-type: size;
+        -webkit-font-smoothing: antialiased;
+      }
+      #invite-scroll {
+        position: absolute;
+        inset: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      #invite-scroll::-webkit-scrollbar {
+        display: none;
+      }
+
+      /* ─── Hero — leaf background ────────────────────────────────────────────── */
+      #invite-hero {
+        position: relative;
+        overflow: hidden;
+        height: min(88cqh, 300cqw);
+        background: url("/assets/pink-flower.webp") center / cover
+          no-repeat;
+        isolation: isolate;
+      }
+
+      /* ─── Stage ─────────────────────────────────────────────────────────────── */
+      #invite-stage {
+        position: absolute;
+        inset: 0;
+        container-type: size;
+        --u: min(0.8cqh, 1.2cqw);
+        --rest-y: min(50cqh, calc(var(--u) * 75));
+        --env-y: calc(var(--rest-y) + var(--u) * 28);
+        --card-y: calc(var(--rest-y) - var(--u) * 64);
+        --dur: 3.6s;
+      }
+      @container (min-width: 500px) {
+        #invite-stage {
+          --env-y: calc(var(--rest-y) + var(--u) * 38);
+        }
+      }
+      @container (max-width: 499px) {
+        #invite-stage {
+          --card-y: calc(var(--rest-y) - var(--u) * 68);
+        }
+      }
+
+      /* ─── Envelope layers ───────────────────────────────────────────────────── */
+      .vg-env {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: calc(var(--u) * 98);
+        height: calc(var(--u) * 70.5);
+        pointer-events: none;
+      }
+      .vg-env > svg {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+      .vg-env.back {
+        filter: drop-shadow(
+            0 calc(var(--u) * 0.3) calc(var(--u) * 0.5) rgba(0, 0, 0, 0.4)
+          )
+          drop-shadow(
+            0 calc(var(--u) * 1.6) calc(var(--u) * 3) rgba(0, 0, 0, 0.4)
+          );
+      }
+      #invite-stage:not(.animating) .vg-env,
+      #invite-stage:not(.animating) .vg-flap,
+      #invite-stage:not(.animating) #invite-card {
+        opacity: 0;
+      }
+      #invite-stage.animating .vg-env {
+        animation: vg-env-move var(--dur) cubic-bezier(0.55, 0, 0.25, 1) both;
+      }
+      #invite-stage.animating .vg-env.back {
+        z-index: 1;
+      }
+      #invite-stage.animating .vg-env.front {
+        z-index: 3;
+      }
+      #invite-stage.animating .vg-env.flap-layer {
+        z-index: 0;
+        perspective: calc(var(--u) * 320);
+        animation:
+          vg-env-move var(--dur) cubic-bezier(0.55, 0, 0.25, 1) both,
+          vg-flap-z var(--dur) linear both;
+      }
+      #invite-stage.animating .vg-flap {
+        animation: vg-flap-open var(--dur) cubic-bezier(0.45, 0, 0.3, 1) both;
+      }
+      #invite-stage.animating #invite-card {
+        animation: vg-card-move var(--dur) cubic-bezier(0.5, 0, 0.25, 1) both;
+      }
+
+      /* ─── Flap ──────────────────────────────────────────────────────────────── */
+      .vg-flap {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 70%;
+        transform-origin: top center;
+        transform: rotateX(180deg);
+      }
+      .vg-flap > svg {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+      .vg-flap > svg.inside {
+        transform: rotateX(180deg);
+      }
+
+      /* ─── Invite card ───────────────────────────────────────────────────────── */
+      #invite-card {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        z-index: 6;
+        width: calc(var(--u) * 70.71);
+        height: calc(var(--u) * 100);
+        container-type: size;
+        overflow: hidden;
+        border-radius: calc(var(--u) * 0.4);
+        box-shadow:
+          0 0 0 1px rgba(212, 168, 85, 0.3),
+          0 calc(var(--u) * 0.4) calc(var(--u) * 0.8) rgba(0, 0, 0, 0.3),
+          0 calc(var(--u) * 2.5) calc(var(--u) * 6) rgba(0, 0, 0, 0.5),
+          0 0 calc(var(--u) * 6) rgba(212, 168, 85, 0.12);
+      }
+      #invite-card::after {
+        content: "";
+        position: absolute;
+        inset: 7px;
+        border: 1px solid rgba(212, 168, 85, 0.3);
+        border-radius: calc(var(--u) * 0.15);
+        pointer-events: none;
+        z-index: 10;
+      }
+      #std-photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+        display: block;
+      }
+
+      .std-save-date {
+        position: absolute;
+        top: 3.5cqh;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-family: "Pinyon Script", cursive;
+        font-weight: 800;
+        font-size: 9cqw;
+        letter-spacing: 0.04em;
+        color: #f0c0cc;
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+      }
+      .std-ornament {
+        position: absolute;
+        top: 12cqh;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 52%;
+        height: auto;
+        display: block;
+        filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.7));
+      }
+      .std-names {
+        position: absolute;
+        top: 18cqh;
+        left: 0;
+        right: 0;
+        text-align: center;
+      }
+      .std-name {
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 600;
+        font-size: 11cqw;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #f0f6ff;
+        line-height: 1;
+        display: block;
+        text-shadow:
+          0 2px 18px rgba(0, 0, 0, 0.95),
+          0 0 6px rgba(0, 0, 0, 0.9);
+      }
+      .std-and {
+        display: block;
+        font-family: "Great Vibes", cursive;
+        font-size: 9.5cqw;
+        color: #e890a8;
+        line-height: 1.35;
+        margin: 0.6cqh 0;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+      }
+      .std-bottom {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 2cqh 7cqw 3.5cqh;
+        text-align: center;
+      }
+      .std-bottom::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background: linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0) 0%,
+          rgba(0, 0, 0, 0.3) 26%,
+          rgba(0, 0, 0, 0.5) 100%
+        );
+      }
+      .std-bottom > * {
+        position: relative;
+        z-index: 1;
+      }
+      .std-getting-married {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 800;
+        font-size: 2.3cqw;
+        letter-spacing: 0.4em;
+        text-transform: uppercase;
+        color: rgba(255, 240, 244, 0.88);
+        margin-bottom: 1.6cqh;
+      }
+      .std-date-row {
+        display: flex;
+        align-items: center;
+        gap: 2.5cqw;
+        margin-bottom: 1.3cqh;
+      }
+      .std-date-line {
+        flex: 1;
+        height: 1px;
+        background: rgba(196, 120, 148, 0.7);
+        display: block;
+      }
+      .std-event-date {
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 500;
+        font-size: 6cqw;
+        letter-spacing: 0.08em;
+        color: #fff0f4;
+        white-space: nowrap;
+      }
+      .std-event-city {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 800;
+        font-size: 2.2cqw;
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+        color: rgba(255, 240, 244, 0.82);
+        margin-bottom: 1.4cqh;
+      }
+      .std-follow {
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 3.5cqw;
+        color: #c4789a;
+        font-weight: 800;
+      }
+
+      /* ─── Keyframes ─────────────────────────────────────────────────────────── */
+      @keyframes vg-env-move {
+        0%,
+        44% {
+          transform: translate(-50%, -50%) translateY(calc(var(--u) * 12))
+            scale(0.74);
+        }
+        57% {
+          transform: translate(-50%, -50%) translateY(calc(var(--u) * 30))
+            scale(0.8);
+        }
+        100% {
+          transform: translate(-50%, -50%) translateY(var(--env-y)) scale(1.05);
+        }
+      }
+      @keyframes vg-flap-z {
+        0%,
+        25% {
+          z-index: 4;
+        }
+        26%,
+        100% {
+          z-index: 0;
+        }
+      }
+      @keyframes vg-flap-open {
+        0%,
+        12% {
+          transform: rotateX(0deg);
+        }
+        36%,
+        100% {
+          transform: rotateX(180deg);
+        }
+      }
+      @keyframes vg-card-move {
+        0%,
+        36% {
+          z-index: 2;
+          transform: translate(-50%, -50%) translateY(calc(var(--u) * 12.7))
+            rotate(-90deg) scale(0.62);
+        }
+        57% {
+          z-index: 2;
+          transform: translate(-50%, -50%) translateY(calc(var(--u) * -40))
+            rotate(-90deg) scale(0.66);
+        }
+        58% {
+          z-index: 6;
+          transform: translate(-50%, -50%) translateY(calc(var(--u) * -40))
+            rotate(-90deg) scale(0.66);
+        }
+        100% {
+          z-index: 6;
+          transform: translate(-50%, -50%) translateY(var(--card-y))
+            rotate(0deg) scale(1);
+        }
+      }
+      @keyframes vg-peek {
+        0% {
+          transform: translateY(0);
+        }
+        42% {
+          transform: translateY(-150px);
+        }
+        54% {
+          transform: translateY(-150px);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #invite-stage *,
+        #invite-below.peeking {
+          animation: none !important;
+        }
+      }
+
+      /* ─── Below section — maroon/crimson theme ──────────────────────────────── */
+      #invite-below {
+        position: relative;
+        z-index: 2;
+        background-color: #faf3ed;
+        background-image: repeating-linear-gradient(
+          45deg,
+          rgba(160, 64, 48, 0.018) 0px,
+          rgba(160, 64, 48, 0.018) 1px,
+          transparent 1px,
+          transparent 18px
+        );
+        font-family: "Montserrat", system-ui, sans-serif;
+        color: #2a1210;
+      }
+      #invite-below::before {
+        content: "";
+        display: block;
+        height: 2px;
+        background: linear-gradient(
+          to right,
+          transparent 0%,
+          rgba(212, 168, 85, 0.45) 18%,
+          rgba(212, 168, 85, 0.9) 50%,
+          rgba(212, 168, 85, 0.45) 82%,
+          transparent 100%
+        );
+      }
+      #invite-below.peeking {
+        animation: vg-peek 2.8s cubic-bezier(0.4, 0, 0.3, 1) both;
+      }
+      .vg-section {
+        padding: 48px 24px;
+        text-align: center;
+        border-top: 1px solid rgba(160, 64, 48, 0.14);
+      }
+      .vg-section:first-child {
+        border-top: none;
+      }
+      .vg-inner {
+        max-width: 560px;
+        margin: 0 auto;
+      }
+      .vg-sec-label {
+        font-family: "Montserrat", system-ui, sans-serif;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: #9e7055;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+      }
+      .vg-sec-label::before,
+      .vg-sec-label::after {
+        content: "";
+        flex: 1;
+        max-width: 52px;
+        height: 1px;
+        background: rgba(158, 112, 85, 0.35);
+      }
+      .vg-monogram {
+        font-family: "Great Vibes", cursive;
+        font-size: clamp(72px, 18vw, 104px);
+        color: #b8864a;
+        line-height: 1;
+        margin-bottom: 2px;
+        letter-spacing: 0.02em;
+        text-shadow: 0 2px 24px rgba(160, 100, 48, 0.18);
+      }
+      .std-headline {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(40px, 9vw, 58px);
+        color: #4a1020;
+        line-height: 1.2;
+        margin-bottom: 18px;
+      }
+      .std-tagline {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(17px, 3.2vw, 21px);
+        line-height: 1.75;
+        color: #5c1830;
+        font-style: italic;
+      }
+      .vg-details-row {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+      @media (min-width: 520px) {
+        .vg-details-row {
+          flex-direction: row;
+          align-items: flex-start;
+          gap: 0;
+        }
+        .vg-details-col {
+          flex: 1;
+          padding: 0 24px;
+          display: flex;
+          flex-direction: column;
+        }
+        .vg-details-col:first-child {
+          padding-left: 0;
+        }
+        .vg-details-col + .vg-details-col {
+          border-left: 1px solid rgba(160, 64, 48, 0.12);
+        }
+      }
+      .vg-sec-text {
+        font-family: "Montserrat", system-ui, sans-serif;
+        font-weight: 400;
+        font-size: clamp(14px, 2.4vw, 16px);
+        line-height: 1.75;
+        color: #3a1810;
+      }
+      .vg-schedule {
+        margin-top: 20px;
+        text-align: left;
+        max-width: 420px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .vg-schedule-day {
+        position: relative;
+      }
+      .vg-schedule-day + .vg-schedule-day {
+        margin-top: 40px;
+      }
+      /* Vertical connecting line through events */
+      .vg-schedule-day::after {
+        content: "";
+        position: absolute;
+        left: 76px;
+        top: 48px;
+        bottom: 10px;
+        width: 1px;
+        background: linear-gradient(
+          to bottom,
+          rgba(160, 64, 48, 0.28),
+          rgba(160, 64, 48, 0.06)
+        );
+        pointer-events: none;
+      }
+      .vg-day-heading {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(14px, 2.6vw, 17px);
+        font-weight: 600;
+        color: #a04030;
+        letter-spacing: 0.05em;
+        text-align: center;
+        margin-bottom: 6px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(160, 64, 48, 0.2);
+      }
+      /* Grid layout: time col | dot col | info col */
+      .vg-event-row {
+        display: grid;
+        grid-template-columns: 64px 24px 1fr;
+        align-items: center;
+        padding: 11px 0;
+      }
+      /* Timeline dot */
+      .vg-event-row::before {
+        content: "";
+        grid-column: 2;
+        grid-row: 1;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #b85a38;
+        box-shadow: 0 0 0 3px rgba(184, 90, 56, 0.15);
+        justify-self: center;
+        align-self: center;
+        position: relative;
+        z-index: 1;
+      }
+      .vg-event-time {
+        grid-column: 1;
+        grid-row: 1;
+        font-family: "Montserrat", sans-serif;
+        font-size: 9.5px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        color: #9e7055;
+        text-align: right;
+        align-self: center;
+      }
+      .vg-event-info {
+        grid-column: 3;
+        grid-row: 1;
+        text-align: left;
+        padding-left: 10px;
+      }
+      .vg-event-name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(16px, 3vw, 19px);
+        font-weight: 500;
+        color: #4a1020;
+        line-height: 1.3;
+        display: block;
+      }
+      .vg-event-sub {
+        font-family: "Montserrat", sans-serif;
+        font-size: 9.5px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #9e7055;
+        margin-top: 2px;
+        display: block;
+      }
+      /* Venue card */
+      .vg-venue-card {
+        margin-top: 18px;
+        padding: 26px 28px 22px;
+        border: 1px solid rgba(160, 64, 48, 0.18);
+        border-radius: 10px;
+        background: rgba(160, 64, 48, 0.025);
+      }
+      .vg-venue-pin {
+        width: 26px;
+        height: 26px;
+        color: #a04030;
+        margin: 0 auto 10px;
+        display: block;
+      }
+      .vg-venue-name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(26px, 6.5vw, 40px);
+        color: #4a1020;
+        line-height: 1.15;
+        margin-bottom: 10px;
+      }
+      .vg-venue-addr {
+        font-family: "Montserrat", sans-serif;
+        font-size: clamp(12px, 2vw, 14px);
+        color: #7a3020;
+        line-height: 1.85;
+        letter-spacing: 0.03em;
+      }
+      .vg-family-name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(14px, 2.6vw, 17px);
+        font-weight: 400;
+        color: #4a1020;
+        line-height: 1.75;
+      }
+      .vg-family-name.vg-late {
+        color: #9e7055;
+        font-style: italic;
+      }
+      .vg-family-block {
+        margin-bottom: 6px;
+      }
+      .vg-names-list {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(14px, 2.6vw, 17px);
+        font-weight: 400;
+        color: #4a1020;
+        line-height: 2;
+      }
+      .vg-divider {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin: 16px 0;
+      }
+      .vg-divider-line {
+        flex: 1;
+        height: 1px;
+        background: rgba(160, 64, 48, 0.2);
+      }
+      .vg-divider-dot {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: rgba(160, 64, 48, 0.35);
+      }
+      .vg-venue-map {
+        margin-top: 18px;
+        border-radius: 8px;
+        overflow: hidden;
+        border: none;
+        width: 100%;
+        height: 220px;
+        display: block;
+      }
+      .vg-get-directions {
+        display: inline-block;
+        margin-top: 14px;
+        font-family: "Montserrat", sans-serif;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: #a04030;
+        border: 1px solid rgba(160, 64, 48, 0.4);
+        padding: 8px 18px;
+        border-radius: 3px;
+        transition: opacity 0.18s;
+      }
+      .vg-get-directions:hover {
+        opacity: 0.72;
+      }
+      #invite-footer {
+        padding: 28px 24px 40px;
+        text-align: center;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 12px;
+        color: #9a7060;
+        background: #f0e4dc;
+        border-top: 1px solid rgba(160, 64, 48, 0.12);
+      }
+      .vg-footer-mark {
+        display: block;
+        margin: 0 auto 14px;
+        opacity: 0.45;
+      }
+
+      /* ─── Replay button ─────────────────────────────────────────────────────── */
+      #play-btn {
+        position: fixed;
+        bottom: 20px;
+        right: 16px;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.9);
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+        z-index: 999;
+        transition:
+          background 0.18s,
+          box-shadow 0.18s,
+          transform 0.18s;
+      }
+      #play-btn:hover {
+        background: #fff;
+        box-shadow: 0 4px 22px rgba(0, 0, 0, 0.35);
+        transform: scale(1.08);
+      }
+      #play-btn svg {
+        fill: #2a2a2a;
+      }
+      /* ─── Envelope 3-D flip phase (before CSS animation) ───────────────────── */
+      /* #env-wrapper is envelope-sized — preserve-3d works here because
+         the wrapper itself does not form a stacking context, unlike full-stage divs */
+      #env-wrapper {
+        display: none;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: calc(var(--u) * 98);
+        height: calc(var(--u) * 70.5);
+        transform: translate(-50%, -50%) translateY(calc(var(--u) * 12))
+          scale(0.74);
+      }
+      #env-back-face,
+      #env-front-face {
+        position: absolute;
+        inset: 0;
+      }
+      #env-front-face {
+        transform: rotateY(180deg);
+      }
+      /* Shadow applied to the cloned liner wrapper inside #env-front-face */
+      .env-shadow {
+        filter: drop-shadow(
+            0 calc(var(--u) * 0.3) calc(var(--u) * 0.5) rgba(0, 0, 0, 0.4)
+          )
+          drop-shadow(
+            0 calc(var(--u) * 1.6) calc(var(--u) * 3) rgba(0, 0, 0, 0.4)
+          );
+      }
+      #env-flip-card {
+        position: absolute;
+        inset: 0;
+      }
+      /* ─── Flip phase ────────────────────────────────────────────────────────── */
+      #invite-stage.flip-phase {
+        perspective: 1800px;
+      }
+      #invite-stage.flip-phase #env-wrapper {
+        display: block;
+        z-index: 1;
+        transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      #invite-stage.flip-phase .vg-env,
+      #invite-stage.flip-phase #invite-card {
+        opacity: 0 !important;
+      }
+      #invite-stage.flip-phase.flipped #env-wrapper {
+        transform: translate(-50%, -50%) translateY(calc(var(--u) * 12))
+          scale(0.74) rotateY(180deg);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="invite-root">
+      <div id="invite-scroll">
+        <section id="invite-hero">
+          <div id="invite-stage">
+            <svg
+              id="env-defs"
+              width="0"
+              height="0"
+              aria-hidden="true"
+              style="position: absolute; overflow: hidden"
+            >
+              <defs>
+                <filter id="env-grain" x="0" y="0" width="100%" height="100%">
+                  <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency="2.4"
+                    numOctaves="2"
+                    seed="7"
+                    stitchTiles="stitch"
+                  />
+                  <feColorMatrix type="saturate" values="0" />
+                  <feComponentTransfer>
+                    <feFuncA type="table" tableValues="0 0.12" />
+                  </feComponentTransfer>
+                  <feComposite in2="SourceAlpha" operator="in" />
+                </filter>
+                <filter id="env-mottle" x="0" y="0" width="100%" height="100%">
+                  <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency="0.09 0.14"
+                    numOctaves="3"
+                    seed="3"
+                  />
+                  <feColorMatrix type="saturate" values="0" />
+                  <feComponentTransfer>
+                    <feFuncA type="table" tableValues="0 0.06" />
+                  </feComponentTransfer>
+                  <feComposite in2="SourceAlpha" operator="in" />
+                </filter>
+                <filter
+                  id="env-fold-up"
+                  x="-10%"
+                  y="-20%"
+                  width="120%"
+                  height="140%"
+                >
+                  <feDropShadow
+                    dx="0"
+                    dy="-0.5"
+                    stdDeviation="0.9"
+                    flood-color="#000"
+                    flood-opacity="0.2"
+                  />
+                </filter>
+                <filter
+                  id="env-fold-side"
+                  x="-10%"
+                  y="-20%"
+                  width="120%"
+                  height="140%"
+                >
+                  <feDropShadow
+                    dx="0"
+                    dy="0.4"
+                    stdDeviation="1.1"
+                    flood-color="#000"
+                    flood-opacity="0.25"
+                  />
+                </filter>
+                <filter
+                  id="env-flap-shadow"
+                  x="-10%"
+                  y="-10%"
+                  width="120%"
+                  height="125%"
+                >
+                  <feDropShadow
+                    dx="0"
+                    dy="0.9"
+                    stdDeviation="1.2"
+                    flood-color="#000"
+                    flood-opacity="0.22"
+                  />
+                </filter>
+                <!-- Pink envelope matching reception -->
+                <linearGradient id="env-paper" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#F5D0D8" />
+                  <stop offset="1" stop-color="#E0AFBC" />
+                </linearGradient>
+                <linearGradient
+                  id="env-paper-side"
+                  x1="0"
+                  y1="0"
+                  x2="1"
+                  y2="0.4"
+                >
+                  <stop offset="0" stop-color="#F5D0D8" />
+                  <stop offset="1" stop-color="#E0AFBC" />
+                </linearGradient>
+                <linearGradient
+                  id="env-paper-bottom"
+                  x1="0"
+                  y1="0"
+                  x2="0"
+                  y2="1"
+                >
+                  <stop offset="0" stop-color="#F2C8D2" />
+                  <stop offset="1" stop-color="#DCAABA" />
+                </linearGradient>
+                <linearGradient id="env-depth" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#0a0004" stop-opacity="0" />
+                  <stop
+                    offset="0.45"
+                    stop-color="#0a0004"
+                    stop-opacity="0.12"
+                  />
+                  <stop offset="1" stop-color="#0a0004" stop-opacity="0.30" />
+                </linearGradient>
+                <linearGradient id="env-flap-light" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fff" stop-opacity="0.22" />
+                  <stop offset="0.8" stop-color="#fff" stop-opacity="0" />
+                  <stop offset="1" stop-color="#3a2010" stop-opacity="0.06" />
+                </linearGradient>
+                <linearGradient id="env-liner" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#F8EED8" />
+                  <stop offset="0.4" stop-color="#F0E4CC" />
+                  <stop offset="1" stop-color="#E8D8BA" />
+                </linearGradient>
+                <clipPath id="env-flap-liner-clip">
+                  <path d="M3.6 67 L96.4 67 L54.4 9.4 Q50 4.2 45.6 9.4 Z" />
+                </clipPath>
+              </defs>
+            </svg>
+
+            <!-- Envelope-sized 3D flip wrapper — preserve-3d isolated from stage container-type -->
+            <div id="env-wrapper">
+              <div id="env-back-face">
+                <svg
+                  viewBox="0 0 100 72"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  focusable="false"
+                  style="
+                    width: 100%;
+                    height: 100%;
+                    position: absolute;
+                    inset: 0;
+                    display: block;
+                    overflow: visible;
+                  "
+                >
+                  <defs>
+                    <filter
+                      id="env-back-shadow"
+                      x="-12%"
+                      y="-12%"
+                      width="124%"
+                      height="124%"
+                    >
+                      <feDropShadow
+                        dx="0"
+                        dy="0.4"
+                        stdDeviation="1.5"
+                        flood-color="#000"
+                        flood-opacity="0.22"
+                      />
+                    </filter>
+                  </defs>
+                  <!-- Envelope paper (matches front) -->
+                  <path
+                    d="M0.6 0 H99.4 Q100 0 100 0.6 V71.4 Q100 72 99.4 72 H0.6 Q0 72 0 71.4 V0.6 Q0 0 0.6 0 Z"
+                    fill="url(#env-paper)"
+                    filter="url(#env-back-shadow)"
+                  />
+                  <path
+                    d="M0.6 0 H99.4 Q100 0 100 0.6 V71.4 Q100 72 99.4 72 H0.6 Q0 72 0 71.4 V0.6 Q0 0 0.6 0 Z"
+                    fill="#000"
+                    filter="url(#env-grain)"
+                  />
+                  <path
+                    d="M0.6 0 H99.4 Q100 0 100 0.6 V71.4 Q100 72 99.4 72 H0.6 Q0 72 0 71.4 V0.6 Q0 0 0.6 0 Z"
+                    fill="#000"
+                    filter="url(#env-mottle)"
+                  />
+                  <!-- Outer olive-gold frame -->
+                  <rect
+                    x="2.5"
+                    y="2.5"
+                    width="95"
+                    height="67"
+                    fill="none"
+                    stroke="#8A7A3A"
+                    stroke-opacity="0.75"
+                    stroke-width="0.3"
+                    rx="0.4"
+                  />
+                  <!-- Wavy cancellation postmark lines -->
+                  <path
+                    d="M28 9.5 Q31 8.3 34 9.5 T40 9.5 T46 9.5 T52 9.5 T58 9.5 T64 9.5"
+                    fill="none"
+                    stroke="#5A4A20"
+                    stroke-opacity="0.75"
+                    stroke-width="0.35"
+                  />
+                  <path
+                    d="M28 12 Q31 10.8 34 12 T40 12 T46 12 T52 12 T58 12 T64 12"
+                    fill="none"
+                    stroke="#5A4A20"
+                    stroke-opacity="0.75"
+                    stroke-width="0.35"
+                  />
+                  <path
+                    d="M28 14.5 Q31 13.3 34 14.5 T40 14.5 T46 14.5 T52 14.5 T58 14.5 T64 14.5"
+                    fill="none"
+                    stroke="#5A4A20"
+                    stroke-opacity="0.75"
+                    stroke-width="0.35"
+                  />
+                  <!-- Circular star postmark (overlaps stamp) -->
+                  <circle
+                    cx="72"
+                    cy="12"
+                    r="3.6"
+                    fill="none"
+                    stroke="#5A4A20"
+                    stroke-opacity="0.8"
+                    stroke-width="0.35"
+                  />
+                  <path
+                    d="M72 9.4 L72.65 11.3 L74.6 11.3 L73 12.5 L73.6 14.4 L72 13.2 L70.4 14.4 L71 12.5 L69.4 11.3 L71.35 11.3 Z"
+                    fill="#5A4A20"
+                    fill-opacity="0.78"
+                  />
+                  <!-- Postage stamp -->
+                  <g transform="translate(78, 4)">
+                    <rect
+                      x="0"
+                      y="0"
+                      width="16"
+                      height="16"
+                      fill="#F8F1E2"
+                      stroke="#9B8A4A"
+                      stroke-opacity="0.85"
+                      stroke-width="0.35"
+                    />
+                    <rect
+                      x="1"
+                      y="1"
+                      width="14"
+                      height="14"
+                      fill="none"
+                      stroke="#B89845"
+                      stroke-opacity="0.75"
+                      stroke-width="0.2"
+                      stroke-dasharray="0.5 0.35"
+                    />
+                    <g fill="#B89845" fill-opacity="0.92">
+                      <circle cx="4.5" cy="4.5" r="0.45" />
+                      <circle cx="3.6" cy="3.9" r="0.55" />
+                      <circle cx="5.4" cy="3.9" r="0.55" />
+                      <circle cx="3.6" cy="5.1" r="0.55" />
+                      <circle cx="5.4" cy="5.1" r="0.55" />
+                      <circle cx="11.5" cy="4.5" r="0.45" />
+                      <circle cx="10.6" cy="3.9" r="0.55" />
+                      <circle cx="12.4" cy="3.9" r="0.55" />
+                      <circle cx="10.6" cy="5.1" r="0.55" />
+                      <circle cx="12.4" cy="5.1" r="0.55" />
+                      <circle cx="4.5" cy="8.5" r="0.45" />
+                      <circle cx="3.6" cy="7.9" r="0.55" />
+                      <circle cx="5.4" cy="7.9" r="0.55" />
+                      <circle cx="3.6" cy="9.1" r="0.55" />
+                      <circle cx="5.4" cy="9.1" r="0.55" />
+                      <circle cx="11.5" cy="8.5" r="0.45" />
+                      <circle cx="10.6" cy="7.9" r="0.55" />
+                      <circle cx="12.4" cy="7.9" r="0.55" />
+                      <circle cx="10.6" cy="9.1" r="0.55" />
+                      <circle cx="12.4" cy="9.1" r="0.55" />
+                    </g>
+                    <text
+                      x="8"
+                      y="13.6"
+                      text-anchor="middle"
+                      fill="#8A6A2A"
+                      font-size="1.7"
+                      font-family="'Cormorant Garamond', Georgia, serif"
+                      font-weight="600"
+                      letter-spacing="0.18"
+                    >
+                      LOVE
+                    </text>
+                  </g>
+                  <!-- Center ornament: — ◆ — -->
+                  <g transform="translate(50, 38)">
+                    <line
+                      x1="-7"
+                      x2="-1.5"
+                      y1="0"
+                      y2="0"
+                      stroke="#8A7A3A"
+                      stroke-opacity="0.8"
+                      stroke-width="0.28"
+                    />
+                    <path
+                      d="M0 -0.9 L1.2 0 L0 0.9 L-1.2 0 Z"
+                      fill="#8A7A3A"
+                      fill-opacity="0.8"
+                    />
+                    <line
+                      x1="1.5"
+                      x2="7"
+                      y1="0"
+                      y2="0"
+                      stroke="#8A7A3A"
+                      stroke-opacity="0.8"
+                      stroke-width="0.28"
+                    />
+                  </g>
+                  <!-- Leafy sprig (bottom-left) -->
+                  <g transform="translate(10, 48)">
+                    <path
+                      d="M3.2 16 Q2.3 11 1.8 6 Q1.6 2.5 2.2 0"
+                      fill="none"
+                      stroke="#6A7A38"
+                      stroke-width="0.3"
+                    />
+                    <ellipse
+                      cx="0.5"
+                      cy="4.5"
+                      rx="2.2"
+                      ry="0.85"
+                      fill="#95AA55"
+                      transform="rotate(30 0.5 4.5)"
+                    />
+                    <ellipse
+                      cx="3.6"
+                      cy="4.5"
+                      rx="2.2"
+                      ry="0.85"
+                      fill="#95AA55"
+                      transform="rotate(-30 3.6 4.5)"
+                    />
+                    <ellipse
+                      cx="0"
+                      cy="8.5"
+                      rx="2.5"
+                      ry="0.95"
+                      fill="#9BAE5C"
+                      transform="rotate(32 0 8.5)"
+                    />
+                    <ellipse
+                      cx="4"
+                      cy="8.5"
+                      rx="2.5"
+                      ry="0.95"
+                      fill="#9BAE5C"
+                      transform="rotate(-32 4 8.5)"
+                    />
+                    <ellipse
+                      cx="0.3"
+                      cy="12.5"
+                      rx="2.6"
+                      ry="1"
+                      fill="#9BAE5C"
+                      transform="rotate(28 0.3 12.5)"
+                    />
+                    <ellipse
+                      cx="4"
+                      cy="12.5"
+                      rx="2.6"
+                      ry="1"
+                      fill="#9BAE5C"
+                      transform="rotate(-28 4 12.5)"
+                    />
+                  </g>
+                  <!-- FROM label -->
+                  <text
+                    x="40"
+                    y="48"
+                    fill="#8A7A3A"
+                    fill-opacity="0.85"
+                    font-size="2.3"
+                    letter-spacing="0.55"
+                    font-family="'Cormorant Garamond', Georgia, serif"
+                    font-weight="500"
+                  >
+                    FROM
+                  </text>
+                  <!-- Couple names (readable italic serif) -->
+                  <text
+                    x="40"
+                    y="58"
+                    fill="#5A4820"
+                    font-size="5"
+                    font-weight="400"
+                    font-style="italic"
+                    letter-spacing="0.1"
+                    font-family="'Cormorant Garamond', Georgia, serif"
+                  >
+                    Mahesh &amp; Madhuri Kushwah
+                  </text>
+                  <line
+                    x1="40"
+                    x2="93"
+                    y1="61"
+                    y2="61"
+                    stroke="#8A7A3A"
+                    stroke-opacity="0.55"
+                    stroke-width="0.2"
+                  />
+                </svg>
+              </div>
+              <div id="env-front-face"></div>
+            </div>
+            <div id="env-flip-card">
+              <div class="vg-env flap-layer" aria-hidden="true">
+                <div class="vg-flap">
+                  <svg
+                    viewBox="0 0 100 67"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M0 0 L100 0 L55.6 62.4 Q50 68.6 44.4 62.4 Z"
+                      fill="url(#env-paper)"
+                      filter="url(#env-flap-shadow)"
+                    />
+                    <path
+                      d="M0 0 L100 0 L55.6 62.4 Q50 68.6 44.4 62.4 Z"
+                      fill="#000"
+                      filter="url(#env-grain)"
+                    />
+                    <path
+                      d="M0 0 L100 0 L55.6 62.4 Q50 68.6 44.4 62.4 Z"
+                      fill="#000"
+                      filter="url(#env-mottle)"
+                    />
+                    <path
+                      d="M100 0 L55.6 62.4 Q50 68.6 44.4 62.4 L0 0"
+                      fill="none"
+                      stroke="#fff"
+                      stroke-opacity="0.7"
+                      stroke-width="0.3"
+                    />
+                    <line
+                      x1="0"
+                      x2="100"
+                      y1="0.35"
+                      y2="0.35"
+                      stroke="#fff"
+                      stroke-opacity="0.65"
+                      stroke-width="0.35"
+                    />
+                  </svg>
+                  <svg
+                    viewBox="0 0 100 67"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                    focusable="false"
+                    class="inside"
+                  >
+                    <path
+                      d="M0 67 L100 67 L55.6 4.6 Q50 -1.6 44.4 4.6 Z"
+                      fill="#8B2040"
+                      filter="url(#env-flap-shadow)"
+                    />
+                    <image
+                      href="/assets/pink-flower-liner.webp"
+                      x="0"
+                      y="0"
+                      width="100"
+                      height="140"
+                      clip-path="url(#env-flap-liner-clip)"
+                      preserveAspectRatio="xMidYMid slice"
+                    />
+                    <path
+                      d="M0 67 L100 67 L55.6 4.6 Q50 -1.6 44.4 4.6 Z"
+                      fill="url(#env-flap-light)"
+                    />
+                    <path
+                      d="M0 67 L100 67 L55.6 4.6 Q50 -1.6 44.4 4.6 Z"
+                      fill="#000"
+                      filter="url(#env-grain)"
+                    />
+                    <path
+                      d="M0 67 L44.4 4.6 Q50 -1.6 55.6 4.6 L100 67"
+                      fill="none"
+                      stroke="#fff"
+                      stroke-opacity="0.7"
+                      stroke-width="0.3"
+                    />
+                    <line
+                      x1="0"
+                      x2="100"
+                      y1="66.65"
+                      y2="66.65"
+                      stroke="#fff"
+                      stroke-opacity="0.65"
+                      stroke-width="0.35"
+                    />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="vg-env back" aria-hidden="true">
+                <svg
+                  viewBox="0 0 100 72"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M0.6 0 H99.4 Q100 0 100 0.6 V71.4 Q100 72 99.4 72 H0.6 Q0 72 0 71.4 V0.6 Q0 0 0.6 0 Z"
+                    fill="#8B2040"
+                  />
+                  <image
+                    href="/assets/pink-flower-liner.webp"
+                    x="2.6"
+                    y="0"
+                    width="94.8"
+                    height="72"
+                    preserveAspectRatio="xMidYMid slice"
+                  />
+                  <rect
+                    x="0"
+                    y="0"
+                    width="100"
+                    height="72"
+                    fill="url(#env-depth)"
+                  />
+                  <path
+                    d="M0.6 0 H99.4 Q100 0 100 0.6 V71.4 Q100 72 99.4 72 H0.6 Q0 72 0 71.4 V0.6 Q0 0 0.6 0 Z"
+                    fill="#000"
+                    filter="url(#env-grain)"
+                  />
+                  <path
+                    d="M0.6 0 H99.4 Q100 0 100 0.6 V71.4 Q100 72 99.4 72 H0.6 Q0 72 0 71.4 V0.6 Q0 0 0.6 0 Z"
+                    fill="#000"
+                    filter="url(#env-mottle)"
+                  />
+                  <line
+                    x1="0"
+                    x2="100"
+                    y1="0.3"
+                    y2="0.3"
+                    stroke="#fff"
+                    stroke-opacity="0.55"
+                    stroke-width="0.35"
+                  />
+                </svg>
+              </div>
+
+              <div id="invite-card">
+                <img
+                  id="std-photo"
+                  src="assets/kuldeeppriya.jpg"
+                  alt="Kuldeep &amp; Priya"
+                />
+                <p class="std-save-date">Shubh Vivah</p>
+                <svg
+                  class="std-ornament"
+                  viewBox="0 0 240 22"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <line
+                    x1="0"
+                    y1="9"
+                    x2="82"
+                    y2="9"
+                    stroke="#D4A855"
+                    stroke-width="0.7"
+                    stroke-opacity="0.65"
+                  />
+                  <line
+                    x1="0"
+                    y1="12"
+                    x2="82"
+                    y2="12"
+                    stroke="#D4A855"
+                    stroke-width="0.3"
+                    stroke-opacity="0.3"
+                  />
+                  <path
+                    d="M86 10.5 L91 5.5 L96 10.5 L91 15.5 Z"
+                    fill="#D4A855"
+                    fill-opacity="0.7"
+                  />
+                  <path
+                    d="M120 2 C115 6 109 10.5 120 19 C131 10.5 125 6 120 2Z"
+                    fill="#D4A855"
+                    fill-opacity="0.9"
+                  />
+                  <path
+                    d="M120 2 C115 5 111 7.5 106 9.5"
+                    stroke="#D4A855"
+                    stroke-width="0.6"
+                    stroke-opacity="0.5"
+                    fill="none"
+                  />
+                  <path
+                    d="M120 2 C125 5 129 7.5 134 9.5"
+                    stroke="#D4A855"
+                    stroke-width="0.6"
+                    stroke-opacity="0.5"
+                    fill="none"
+                  />
+                  <path
+                    d="M144 10.5 L149 5.5 L154 10.5 L149 15.5 Z"
+                    fill="#D4A855"
+                    fill-opacity="0.7"
+                  />
+                  <line
+                    x1="158"
+                    y1="9"
+                    x2="240"
+                    y2="9"
+                    stroke="#D4A855"
+                    stroke-width="0.7"
+                    stroke-opacity="0.65"
+                  />
+                  <line
+                    x1="158"
+                    y1="12"
+                    x2="240"
+                    y2="12"
+                    stroke="#D4A855"
+                    stroke-width="0.3"
+                    stroke-opacity="0.3"
+                  />
+                </svg>
+                <div class="std-names">
+                  <span class="std-name">KULDEEP</span>
+                  <span class="std-and">weds</span>
+                  <span class="std-name">PRIYA</span>
+                </div>
+                <div class="std-bottom">
+                  <p class="std-getting-married">
+                    Together in love &amp; blessings
+                  </p>
+                  <div class="std-date-row">
+                    <span class="std-date-line"></span>
+                    <p class="std-event-date">09 December 2026</p>
+                    <span class="std-date-line"></span>
+                  </div>
+                  <p class="std-event-city">
+                    Dastoor Garden &middot; Indore, M.P.
+                  </p>
+                  <p class="std-follow">
+                    Celebrations across 10 &amp; 09 December
+                  </p>
+                </div>
+              </div>
+
+              <div class="vg-env front" aria-hidden="true">
+                <svg
+                  viewBox="0 0 100 72"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <g filter="url(#env-fold-side)">
+                    <path
+                      d="M0 0 C12 9.5 25 21.5 35 36.5 L48 48 L48 72 L0 72 Z"
+                      fill="url(#env-paper-side)"
+                    />
+                    <path
+                      d="M100 0 C88 9.5 75 21.5 65 36.5 L52 48 L52 72 L100 72 Z"
+                      fill="url(#env-paper-side)"
+                    />
+                  </g>
+                  <path
+                    d="M0 0 C12 9.5 25 21.5 35 36.5 L48 48 L48 72 L0 72 Z"
+                    fill="#000"
+                    filter="url(#env-grain)"
+                  />
+                  <path
+                    d="M0 0 C12 9.5 25 21.5 35 36.5 L48 48 L48 72 L0 72 Z"
+                    fill="#000"
+                    filter="url(#env-mottle)"
+                  />
+                  <path
+                    d="M100 0 C88 9.5 75 21.5 65 36.5 L52 48 L52 72 L100 72 Z"
+                    fill="#000"
+                    filter="url(#env-grain)"
+                  />
+                  <path
+                    d="M100 0 C88 9.5 75 21.5 65 36.5 L52 48 L52 72 L100 72 Z"
+                    fill="#000"
+                    filter="url(#env-mottle)"
+                  />
+                  <path
+                    d="M0 0 C12 9.5 25 21.5 35 36.5"
+                    fill="none"
+                    stroke="#fff"
+                    stroke-opacity="0.75"
+                    stroke-width="0.3"
+                  />
+                  <path
+                    d="M100 0 C88 9.5 75 21.5 65 36.5"
+                    fill="none"
+                    stroke="#fff"
+                    stroke-opacity="0.75"
+                    stroke-width="0.3"
+                  />
+                  <path
+                    d="M0 72 L0 70.6 L33.1 35.9 Q33.5 35.5 34.1 35.5 L65.9 35.5 Q66.5 35.5 66.9 35.9 L100 70.6 L100 72 Z"
+                    fill="url(#env-paper-bottom)"
+                    filter="url(#env-fold-up)"
+                  />
+                  <path
+                    d="M0 72 L0 70.6 L33.1 35.9 Q33.5 35.5 34.1 35.5 L65.9 35.5 Q66.5 35.5 66.9 35.9 L100 70.6 L100 72 Z"
+                    fill="#000"
+                    filter="url(#env-grain)"
+                  />
+                  <path
+                    d="M0 72 L0 70.6 L33.1 35.9 Q33.5 35.5 34.1 35.5 L65.9 35.5 Q66.5 35.5 66.9 35.9 L100 70.6 L100 72 Z"
+                    fill="#000"
+                    filter="url(#env-mottle)"
+                  />
+                  <path
+                    d="M34.1 35.5 L65.9 35.5 L65.3 36.7 L34.7 36.7 Z"
+                    fill="#fff"
+                    fill-opacity="0.2"
+                  />
+                  <path
+                    d="M0 70.6 L33.1 35.9 L34.7 36.7 L1.7 72 L0 72"
+                    fill="#fff"
+                    fill-opacity="0.2"
+                  />
+                  <path
+                    d="M0 70.6 L33.1 35.9 Q33.5 35.5 34.1 35.5 L65.9 35.5 Q66.5 35.5 66.9 35.9 L100 70.6"
+                    fill="none"
+                    stroke="#fff"
+                    stroke-opacity="0.75"
+                    stroke-width="0.3"
+                  />
+                </svg>
+              </div>
+            </div>
+            <!-- /env-flip-card -->
+          </div>
+        </section>
+
+        <div id="invite-below">
+          <section class="vg-section">
+            <div class="vg-inner">
+              <p class="vg-sec-label">With the blessings of the Almighty</p>
+              <p class="std-headline">Shubh Vivah</p>
+              <p class="std-tagline">
+                We joyfully invite you to witness and bless<br />the union of
+                our beloved children.
+              </p>
+            </div>
+          </section>
+
+          <section class="vg-section">
+            <div class="vg-inner">
+              <p class="vg-sec-label">The Families</p>
+              <div class="vg-details-row">
+                <div class="vg-details-col">
+                  <p class="vg-sec-label" style="margin-bottom: 14px">Groom</p>
+                  <p
+                    class="vg-family-name"
+                    style="
+                      font-size: clamp(17px, 3.2vw, 21px);
+                      font-weight: 600;
+                    "
+                  >
+                    Kuldeep Kushwah
+                  </p>
+                  <p
+                    class="vg-family-name"
+                    style="
+                      margin-top: 10px;
+                      font-size: 11px;
+                      letter-spacing: 0.15em;
+                      text-transform: uppercase;
+                      color: #9e7055;
+                      font-family: &quot;Montserrat&quot;, sans-serif;
+                    "
+                  >
+                    Son of
+                  </p>
+                  <div class="vg-family-block" style="margin-top: 6px">
+                    <p class="vg-family-name">Shri Kamal Singh Kushwah</p>
+                    <p class="vg-family-name">Smt. Rekha Kushwah</p>
+                  </div>
+                </div>
+                <div class="vg-details-col">
+                  <p class="vg-sec-label" style="margin-bottom: 14px">Bride</p>
+                  <p
+                    class="vg-family-name"
+                    style="
+                      font-size: clamp(17px, 3.2vw, 21px);
+                      font-weight: 600;
+                    "
+                  >
+                    Priya Kushwah
+                  </p>
+                  <p
+                    class="vg-family-name"
+                    style="
+                      margin-top: 10px;
+                      font-size: 11px;
+                      letter-spacing: 0.15em;
+                      text-transform: uppercase;
+                      color: #9e7055;
+                      font-family: &quot;Montserrat&quot;, sans-serif;
+                    "
+                  >
+                    Daughter of
+                  </p>
+                  <div class="vg-family-block" style="margin-top: 6px">
+                    <p class="vg-family-name">Shri Kushwah</p>
+                    <p class="vg-family-name">Smt. Kushwah</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="vg-section">
+            <div class="vg-inner">
+              <p class="vg-sec-label">The Celebrations</p>
+              <div class="vg-schedule">
+                <div class="vg-schedule-day">
+                  <p class="vg-day-heading">Monday &middot; 07 December 2026</p>
+                  <div class="vg-event-row">
+                    <div class="vg-event-info">
+                      <span class="vg-event-name">Ganesh Pujan</span>
+                    </div>
+                  </div>
+                  <div class="vg-event-row">
+                    <div class="vg-event-info">
+                      <span class="vg-event-name">Mandap, Mehendi, Haldi</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="vg-schedule-day">
+                  <p class="vg-day-heading">
+                    Tuesday &middot; 08 December 2026
+                  </p>
+                  <div class="vg-event-row">
+                    <div class="vg-event-info">
+                      <span class="vg-event-name">Pratibhoj</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="vg-schedule-day">
+                  <p class="vg-day-heading">
+                    Wednesday &middot; 09 December 2026
+                  </p>
+                  <div class="vg-event-row">
+                    <span class="vg-event-time">6:00 PM</span>
+                    <div class="vg-event-info">
+                      <span class="vg-event-name">Baraat & Wedding Ceremony</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="vg-section">
+            <div class="vg-inner">
+              <p class="vg-sec-label">Venue for Barat</p>
+              <div class="vg-venue-card">
+                <svg
+                  class="vg-venue-pin"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
+                    fill="currentColor"
+                  />
+                </svg>
+                <p class="vg-venue-name">Swarnika Urban Retreat</p>
+                <p class="vg-venue-addr">
+                  58, Pachma Road, Banwa<br />
+                  Ganj Basoda, Madhya Pradesh 464221
+                </p>
+                <iframe
+                  class="vg-venue-map"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3687.3546001280356!2d77.92057087538208!3d23.8420349786083!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3979572238dcdb59%3A0x4a87836eb97b1b65!2sSwarnika%20Urban%20Retreat!5e1!3m2!1sen!2sin!4v1795808654939!5m2!1sen!2sin"
+                  width="600"
+                  height="450"
+                  style="border: 0"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                ></iframe>
+                <a
+                  class="vg-get-directions"
+                  href="https://maps.app.goo.gl/3e1ZQjY7NUDtnrFM9"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Get Directions</a
+                >
+              </div>
+            </div>
+          </section>
+
+          <footer id="invite-footer">
+            <svg
+              class="vg-footer-mark"
+              width="96"
+              height="14"
+              viewBox="0 0 96 14"
+              fill="none"
+              aria-hidden="true"
+            >
+              <line
+                x1="0"
+                y1="7"
+                x2="36"
+                y2="7"
+                stroke="#A04030"
+                stroke-width="0.7"
+                stroke-opacity="0.5"
+              />
+              <path
+                d="M44 7 L46 3 L48 7 L46 11 Z"
+                fill="#A04030"
+                fill-opacity="0.5"
+              />
+              <circle
+                cx="48"
+                cy="7"
+                r="3.5"
+                fill="none"
+                stroke="#A04030"
+                stroke-opacity="0.35"
+                stroke-width="0.6"
+              />
+              <path
+                d="M50 7 L52 3 L54 7 L52 11 Z"
+                fill="#A04030"
+                fill-opacity="0.5"
+              />
+              <line
+                x1="60"
+                y1="7"
+                x2="96"
+                y2="7"
+                stroke="#A04030"
+                stroke-width="0.7"
+                stroke-opacity="0.5"
+              />
+            </svg>
+            <p>
+              Invitation from &nbsp;&mdash;&nbsp; Kamal Singh Kushwah &amp; Rekha Kushwah
+              &nbsp;&hearts;&nbsp; December 2026
+            </p>
+          </footer>
+        </div>
+      </div>
+    </div>
+
+    <button id="play-btn" aria-label="Replay animation">
+      <svg width="20" height="20" viewBox="0 0 24 24">
+        <path
+          d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"
+        />
+      </svg>
+    </button>
+
+    <script>
+      var playBtn = document.getElementById("play-btn"),
+        stage = document.getElementById("invite-stage"),
+        scrollEl = document.getElementById("invite-scroll"),
+        belowEl = document.getElementById("invite-below"),
+        card = document.getElementById("invite-card");
+      var peeked = false,
+        peekTimer = null,
+        sealTimers = [];
+
+      function clearSealTimers() {
+        sealTimers.forEach(clearTimeout);
+        sealTimers = [];
+      }
+
+      function startAnimation() {
+        clearSealTimers();
+        scrollEl.scrollTo({ top: 0 });
+
+        /* Populate #env-front-face with cloned envelope SVGs.
+           Order matters: liner first (bottom), fold triangles second, flap last (on top).
+           The flap must be LAST in DOM so it paints above the other layers. */
+        var frontFace = document.getElementById("env-front-face");
+        var backFace = document.getElementById("env-back-face");
+        backFace.style.opacity = "";
+        frontFace.style.opacity = "0";
+        frontFace.innerHTML = "";
+
+        var backDiv = stage.querySelector(".vg-env.back");
+        if (backDiv) {
+          var w1 = document.createElement("div");
+          w1.className = "env-shadow";
+          w1.style.cssText = "position:absolute;inset:0;pointer-events:none";
+          backDiv.querySelectorAll("svg").forEach(function (svg) {
+            var c = svg.cloneNode(true);
+            c.style.cssText =
+              "position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible";
+            w1.appendChild(c);
+          });
+          frontFace.appendChild(w1);
+        }
+
+        var frontDiv = stage.querySelector(".vg-env.front");
+        if (frontDiv) {
+          var w2 = document.createElement("div");
+          w2.style.cssText = "position:absolute;inset:0;pointer-events:none";
+          frontDiv.querySelectorAll("svg").forEach(function (svg) {
+            var c = svg.cloneNode(true);
+            c.style.cssText =
+              "position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible";
+            w2.appendChild(c);
+          });
+          frontFace.appendChild(w2);
+        }
+
+        var flapLayerDiv = stage.querySelector(".vg-env.flap-layer");
+        if (flapLayerDiv) {
+          var flapDiv = flapLayerDiv.querySelector(".vg-flap");
+          if (flapDiv) {
+            var w3 = document.createElement("div");
+            w3.style.cssText =
+              "position:absolute;left:0;right:0;top:0;height:70%;pointer-events:none";
+            flapDiv
+              .querySelectorAll("svg:not(.inside)")
+              .forEach(function (svg) {
+                var c = svg.cloneNode(true);
+                c.style.cssText =
+                  "position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible";
+                w3.appendChild(c);
+              });
+            frontFace.appendChild(w3);
+          }
+        }
+
+        stage
+          .querySelectorAll(".vg-flap > svg:not(.inside)")
+          .forEach(function (el) {
+            el.style.opacity = "";
+          });
+        stage.querySelectorAll(".vg-flap > svg.inside").forEach(function (el) {
+          el.style.opacity = "0";
+        });
+
+        stage.classList.remove("flipped", "flip-phase", "animating");
+        void stage.offsetHeight;
+        stage.classList.add("flip-phase");
+
+        sealTimers.push(
+          setTimeout(function () {
+            backFace.style.opacity = "0";
+            frontFace.style.opacity = "1";
+          }, 350),
+        );
+
+        /* After 500 ms: flip from back face to front face */
+        sealTimers.push(
+          setTimeout(function () {
+            stage.classList.add("flipped");
+          }, 700),
+        );
+
+        /* After flip completes: reset animations and start CSS animation atomically
+           — no hero fade so there is zero blink between flip and animation */
+        sealTimers.push(
+          setTimeout(function () {
+            stage
+              .querySelectorAll(".vg-env, .vg-flap, #invite-card")
+              .forEach(function (el) {
+                el.style.animation = "none";
+                void el.offsetHeight;
+                el.style.animation = "";
+              });
+            stage
+              .querySelectorAll(".vg-flap > svg:not(.inside)")
+              .forEach(function (el) {
+                el.style.opacity = "";
+              });
+            stage
+              .querySelectorAll(".vg-flap > svg.inside")
+              .forEach(function (el) {
+                el.style.opacity = "0";
+              });
+            requestAnimationFrame(function () {
+              requestAnimationFrame(function () {
+                peeked = false;
+                clearTimeout(peekTimer);
+                belowEl.classList.remove("peeking");
+                /* Remove flip-phase and add animating in the same paint frame */
+                stage.classList.remove("flipped", "flip-phase");
+                stage.classList.add("animating");
+                sealTimers.push(
+                  setTimeout(function () {
+                    stage
+                      .querySelectorAll(".vg-flap > svg:not(.inside)")
+                      .forEach(function (el) {
+                        el.style.opacity = "0";
+                      });
+                    stage
+                      .querySelectorAll(".vg-flap > svg.inside")
+                      .forEach(function (el) {
+                        el.style.opacity = "1";
+                      });
+                  }, 864),
+                );
+              });
+            });
+          }, 1250),
+        );
+      }
+
+      card.addEventListener("animationend", function (e) {
+        if (e.animationName !== "vg-card-move") return;
+        peekTimer = setTimeout(triggerPeek, 400);
+      });
+
+      playBtn.addEventListener("click", startAnimation);
+
+      window.addEventListener("load", function () {
+        setTimeout(startAnimation, 350);
+      });
+
+      function triggerPeek() {
+        if (peeked) return;
+        peeked = true;
+        if (scrollEl.scrollTop !== 0) return;
+        belowEl.classList.add("peeking");
+        belowEl.addEventListener("animationend", function onEnd(e) {
+          if (e.animationName === "vg-peek") {
+            belowEl.classList.remove("peeking");
+            belowEl.removeEventListener("animationend", onEnd);
+          }
+        });
+      }
+
+      function stopPeek() {
+        peeked = true;
+        clearTimeout(peekTimer);
+        belowEl.classList.remove("peeking");
+      }
+      scrollEl.addEventListener("wheel", stopPeek, { passive: true });
+      scrollEl.addEventListener("touchstart", stopPeek, { passive: true });
+    </script>
+  </body>
+</html>
